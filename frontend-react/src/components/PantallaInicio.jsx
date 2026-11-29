@@ -20,6 +20,12 @@ const OPCIONES = [
     icono: '📈',
   },
   {
+    id: 'ganancias',
+    titulo: 'Ganancias',
+    detalle: 'Utilidad neta y gastos operativos',
+    icono: '💰',
+  },
+  {
     id: 'mermas',
     titulo: 'Mermas y Ajustes',
     detalle: 'Registro de desperdicios',

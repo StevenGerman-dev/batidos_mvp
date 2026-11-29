@@ -91,6 +91,71 @@ while ($fila = $resultado->fetch_assoc()) {
     }
 }
 
+// Costos que no están dentro del detalle de ventas: mermas y gastos operativos.
+// Se filtran por el mismo período que las ventas (el filtro de producto no aplica).
+$condicionesPeriodo = [];
+$parametrosPeriodo = [];
+
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $desde)) {
+    $condicionesPeriodo[] = 'DATE(m.fecha) >= ?';
+    $parametrosPeriodo[] = $desde;
+}
+
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $hasta)) {
+    $condicionesPeriodo[] = 'DATE(m.fecha) <= ?';
+    $parametrosPeriodo[] = $hasta;
+}
+
+$whereMermas = $condicionesPeriodo !== []
+    ? ' WHERE ' . implode(' AND ', $condicionesPeriodo)
+    : '';
+
+try {
+    $sentenciaMermas = $conexion->prepare(
+        'SELECT COALESCE(SUM(m.cantidad * COALESCE(i.costo_unitario, 0)), 0) AS costo
+         FROM mermas m
+         INNER JOIN insumos i ON i.id = m.insumo_id
+         WHERE m.tipo = \'MERMA\' AND m.signo = -1'
+        . ($whereMermas !== '' ? ' AND ' . substr($whereMermas, 7) : ''),
+    );
+
+    if ($parametrosPeriodo !== []) {
+        $sentenciaMermas->bind_param(str_repeat('s', count($parametrosPeriodo)), ...$parametrosPeriodo);
+    }
+
+    $sentenciaMermas->execute();
+    $costoMermas = (float) $sentenciaMermas->get_result()->fetch_assoc()['costo'];
+
+    $condicionesGastos = [];
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $desde)) {
+        $condicionesGastos[] = 'DATE(fecha) >= ?';
+    }
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $hasta)) {
+        $condicionesGastos[] = 'DATE(fecha) <= ?';
+    }
+
+    $sqlGastos = 'SELECT COALESCE(SUM(monto), 0) AS total FROM gastos';
+    if ($condicionesGastos !== []) {
+        $sqlGastos .= ' WHERE ' . implode(' AND ', $condicionesGastos);
+    }
+
+    $sentenciaGastos = $conexion->prepare($sqlGastos);
+    if ($parametrosPeriodo !== []) {
+        $sentenciaGastos->bind_param(str_repeat('s', count($parametrosPeriodo)), ...$parametrosPeriodo);
+    }
+
+    $sentenciaGastos->execute();
+    $totalGastos = (float) $sentenciaGastos->get_result()->fetch_assoc()['total'];
+} catch (Throwable $error) {
+    responder(500, [
+        'ok' => false,
+        'mensaje' => 'No se pudo calcular la utilidad neta.',
+        'detalle' => $error->getMessage(),
+    ]);
+}
+
+$utilidadNeta = $gananciaTotal - $costoMermas - $totalGastos;
+
 $resumen = [
     'total_ventas' => count($ventas),
     'total_cobrado' => round($totalCobrado, 2),
@@ -98,6 +163,11 @@ $resumen = [
     'ganancia_total' => round($gananciaTotal, 2),
     'margen_global' => $totalCobrado > 0 ? round(($gananciaTotal / $totalCobrado) * 100, 2) : 0.0,
     'producto_mas_rentable' => $productoMasRentable,
+    'costo_mermas' => round($costoMermas, 2),
+    'total_gastos' => round($totalGastos, 2),
+    'ganancia_bruta' => round($gananciaTotal, 2),
+    'utilidad_neta' => round($utilidadNeta, 2),
+    'margen_neto' => $totalCobrado > 0 ? round(($utilidadNeta / $totalCobrado) * 100, 2) : 0.0,
 ];
 
 responder(200, [
