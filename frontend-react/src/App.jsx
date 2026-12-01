@@ -6,6 +6,7 @@ import PanelInventario from './components/PanelInventario.jsx'
 import Rentabilidad from './components/Rentabilidad.jsx'
 import DashboardGanancias from './components/DashboardGanancias.jsx'
 import RegistroMermas from './components/RegistroMermas.jsx'
+import Historial from './components/Historial.jsx'
 
 const MODULOS = [
   { id: 'inicio', etiqueta: 'Inicio' },
@@ -14,6 +15,7 @@ const MODULOS = [
   { id: 'rentabilidad', etiqueta: 'Rentabilidad', componente: Rentabilidad },
   { id: 'ganancias', etiqueta: 'Ganancias', componente: DashboardGanancias },
   { id: 'mermas', etiqueta: 'Mermas', componente: RegistroMermas },
+  { id: 'historial', etiqueta: 'Historial', componente: Historial },
 ]
 
 function App() {

@@ -31,6 +31,12 @@ const OPCIONES = [
     detalle: 'Registro de desperdicios',
     icono: '📉',
   },
+  {
+    id: 'historial',
+    titulo: 'Historial',
+    detalle: 'Transacciones pasadas',
+    icono: '🧾',
+  },
 ]
 
 export default function PantallaInicio({ onSeleccionarModulo }) {
