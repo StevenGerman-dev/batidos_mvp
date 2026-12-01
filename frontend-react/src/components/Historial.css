@@ -1,0 +1,332 @@
+.historial {
+  width: min(900px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.historial__cabecera {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: #f8fafc;
+  padding: 2rem 2.25rem;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -24px rgba(30, 58, 138, 0.85);
+}
+
+.historial__etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #bfdbfe;
+  margin-bottom: 0.5rem;
+}
+
+.historial__cabecera h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
+  color: #f8fafc;
+}
+
+.historial__cabecera p {
+  margin: 0.65rem 0 0;
+  max-width: 70ch;
+  color: #dbeafe;
+  font-size: 0.95rem;
+}
+
+.historial__filtros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 1rem;
+  align-items: end;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -24px rgba(15, 23, 42, 0.4);
+}
+
+.historial__filtros .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.historial__filtros .campo label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.historial__filtros .campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.historial__filtros .campo input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.historial__filtros-acciones {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.historial__error {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  color: #b91c1c;
+  font-size: 0.88rem;
+}
+
+.historial__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.historial__tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -22px rgba(15, 23, 42, 0.6);
+}
+
+.historial__tarjeta span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.historial__tarjeta strong {
+  font-size: 1.25rem;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.historial__lista {
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -24px rgba(15, 23, 42, 0.4);
+}
+
+.historial__lista-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.historial__lista-cabecera h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.historial__lista-cabecera span {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.historial__vacio {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.historial__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.historial__item {
+  padding: 0.95rem 1.1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.historial__fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.historial__principal,
+.historial__montos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.historial__montos {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.historial__producto {
+  font-size: 1rem;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.historial__montos strong {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.historial__fecha,
+.historial__cantidad {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.historial__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.historial__chip {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.historial__chip--positivo {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.historial__chip--negativo {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.historial__detalle-boton {
+  margin-left: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e3a8a;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.historial__detalle-boton:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.historial__detalle-boton:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.historial__detalle {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #cbd5e1;
+  overflow-x: auto;
+}
+
+.historial__detalle table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.historial__detalle th,
+.historial__detalle td {
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.historial__detalle th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.historial__detalle th:last-child,
+.historial__detalle td:last-child {
+  text-align: right;
+}
+
+.historial__costos,
+.historial__sin-detalle {
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+@media (max-width: 760px) {
+  .historial__filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .historial__filtros-acciones {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .historial__cabecera,
+  .historial__lista {
+    padding: 1.25rem;
+  }
+
+  .historial__filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .historial__tarjetas {
+    grid-template-columns: 1fr;
+  }
+}
