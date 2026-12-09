@@ -3,453 +3,359 @@ import { listarInsumos } from '../services/insumos'
 import { calcularMetricas, listarVentas, registrarVenta } from '../services/ventas'
 import './FormularioVenta.css'
 
-const formateadorMoneda = new Intl.NumberFormat('es-EC', {
-  style: 'currency',
-  currency: 'USD',
-})
-
-function formatearPorcentaje(valor) {
-  return `${Number(valor || 0).toFixed(2)}%`
-}
-
-function fechaDeHoy() {
-  const ahora = new Date()
-  const desfaseZona = ahora.getTimezoneOffset() * 60000
-  return new Date(ahora.getTime() - desfaseZona).toISOString().slice(0, 10)
-}
-
-function estadoInicial() {
-  return { fecha: fechaDeHoy(), producto: '', cantidad: '', totalCobrado: '' }
-}
-
-function validar(datos, detalle) {
-  const errores = {}
-
-  if (!datos.fecha) {
-    errores.fecha = 'Selecciona la fecha de la venta.'
-  }
-
-  if (datos.producto.trim().length < 2) {
-    errores.producto = 'Ingresa el producto (mínimo 2 caracteres).'
-  }
-
-  const cantidad = Number(datos.cantidad)
-  if (!datos.cantidad || !Number.isInteger(cantidad) || cantidad <= 0) {
-    errores.cantidad = 'La cantidad debe ser un entero mayor a 0.'
-  }
-
-  const total = Number(datos.totalCobrado)
-  if (datos.totalCobrado === '' || Number.isNaN(total) || total < 0) {
-    errores.totalCobrado = 'Ingresa un total cobrado válido.'
-  }
-
-  if (detalle.length === 0) {
-    errores.detalle = 'Agrega al menos un insumo para poder calcular el costo de la venta.'
-  }
-
-  return errores
+function fechaHoy() {
+  const hoy = new Date()
+  const offset = hoy.getTimezoneOffset() * 60000
+  return new Date(hoy.getTime() - offset).toISOString().slice(0, 10)
 }
 
 export default function FormularioVenta() {
-  const [datos, setDatos] = useState(estadoInicial)
-  const [errores, setErrores] = useState({})
-  const [enviando, setEnviando] = useState(false)
-  const [mensaje, setMensaje] = useState(null)
+  const [fecha, setFecha] = useState(fechaHoy())
+  const [producto, setProducto] = useState('')
+  const [cantidad, setCantidad] = useState('')
+  const [totalCobrado, setTotalCobrado] = useState('')
+
+  const [insumosDisponibles, setInsumosDisponibles] = useState([])
+  const [insumoId, setInsumoId] = useState('')
+  const [cantidadUsada, setCantidadUsada] = useState('')
+  const [insumosAgregados, setInsumosAgregados] = useState([])
+
   const [ventas, setVentas] = useState([])
-  const [insumos, setInsumos] = useState([])
-  const [insumoSeleccionado, setInsumoSeleccionado] = useState('')
-  const [cantidadInsumo, setCantidadInsumo] = useState('')
-  const [errorInsumo, setErrorInsumo] = useState('')
-  const [detalle, setDetalle] = useState([])
+  const [error, setError] = useState('')
+  const [mensaje, setMensaje] = useState('')
+  const [guardando, setGuardando] = useState(false)
 
-  useEffect(() => {
-    let activo = true
-
-    Promise.all([listarVentas(), listarInsumos()])
-      .then(([registradas, catalogo]) => {
-        if (!activo) return
-        setVentas(registradas)
-        setInsumos(catalogo)
-        setInsumoSeleccionado(String(catalogo[0]?.id ?? ''))
-      })
-      .catch(() => {
-        if (activo) {
-          setMensaje({ tipo: 'error', texto: 'No se pudo cargar el historial y el inventario.' })
-        }
-      })
-
-    return () => {
-      activo = false
+  const cargarTodo = async () => {
+    try {
+      const [listaInsumos, listaVentas] = await Promise.all([
+        listarInsumos(),
+        listarVentas(),
+      ])
+      setInsumosDisponibles(listaInsumos)
+      if (listaInsumos.length > 0) {
+        setInsumoId((actual) => actual || String(listaInsumos[0].id))
+      }
+      setVentas(listaVentas)
+    } catch (err) {
+      setError(err.message || 'Error al cargar datos de ventas e insumos.')
     }
-  }, [])
-
-  const totalAcumulado = useMemo(
-    () => ventas.reduce((suma, venta) => suma + Number(venta.total || 0), 0),
-    [ventas],
-  )
-
-  const metricas = useMemo(
-    () => calcularMetricas(datos.totalCobrado, detalle),
-    [datos.totalCobrado, detalle],
-  )
-
-  function manejarCambio(evento) {
-    const { name, value } = evento.target
-    setDatos((previos) => ({ ...previos, [name]: value }))
-    setErrores((previos) => ({ ...previos, [name]: undefined }))
-    setMensaje(null)
   }
 
-  function agregarInsumo() {
-    setErrorInsumo('')
+  useEffect(() => {
+    cargarTodo()
+  }, [])
 
-    const insumo = insumos.find((item) => Number(item.id) === Number(insumoSeleccionado))
-    const cantidad = Number(cantidadInsumo)
-
-    if (!insumo) {
-      setErrorInsumo('Selecciona un insumo.')
+  const agregarInsumo = () => {
+    setError('')
+    const seleccionado = insumosDisponibles.find(
+      (item) => Number(item.id) === Number(insumoId)
+    )
+    if (!seleccionado) {
+      setError('Selecciona un insumo válido.')
       return
     }
 
-    if (!cantidadInsumo || Number.isNaN(cantidad) || cantidad <= 0) {
-      setErrorInsumo('Ingresa una cantidad mayor a 0.')
+    const cant = Number(cantidadUsada)
+    if (!cant || cant <= 0) {
+      setError('Ingresa una cantidad usada mayor a 0.')
       return
     }
 
-    const yaUsado = detalle
-      .filter((item) => item.insumo_id === insumo.id)
-      .reduce((suma, item) => suma + Number(item.cantidad_usada), 0)
+    const stockDisponible = Number(seleccionado.stock_actual)
+    const yaExiste = insumosAgregados.find(
+      (item) => Number(item.insumo_id) === Number(seleccionado.id)
+    )
+    const cantidadTotal = yaExiste
+      ? Number((yaExiste.cantidad_usada + cant).toFixed(2))
+      : cant
 
-    if (yaUsado + cantidad > Number(insumo.stock_actual)) {
-      setErrorInsumo(
-        `Stock insuficiente. Disponible: ${insumo.stock_actual} ${insumo.unidad_medida}.`,
+    if (cantidadTotal > stockDisponible) {
+      setError(
+        `Stock insuficiente de ${seleccionado.nombre}. Disponible: ${stockDisponible} ${seleccionado.unidad_medida}.`
       )
       return
     }
 
-    setDetalle((previos) => {
-      const existente = previos.find((item) => item.insumo_id === insumo.id)
-
-      if (existente) {
-        return previos.map((item) =>
-          item.insumo_id === insumo.id
-            ? { ...item, cantidad_usada: Number((item.cantidad_usada + cantidad).toFixed(2)) }
-            : item,
+    if (yaExiste) {
+      setInsumosAgregados((prev) =>
+        prev.map((item) =>
+          Number(item.insumo_id) === Number(seleccionado.id)
+            ? { ...item, cantidad_usada: cantidadTotal }
+            : item
         )
-      }
-
-      return [
-        ...previos,
+      )
+    } else {
+      setInsumosAgregados((prev) => [
+        ...prev,
         {
-          insumo_id: insumo.id,
-          nombre: insumo.nombre,
-          unidad_medida: insumo.unidad_medida,
-          cantidad_usada: cantidad,
-          costo_unitario: Number(insumo.costo_unitario || 0),
+          insumo_id: Number(seleccionado.id),
+          nombre: seleccionado.nombre,
+          unidad_medida: seleccionado.unidad_medida,
+          costo_unitario: Number(seleccionado.costo_unitario || 0),
+          cantidad_usada: cant,
         },
-      ]
-    })
+      ])
+    }
 
-    setCantidadInsumo('')
-    setErrores((previos) => ({ ...previos, detalle: undefined }))
-    setMensaje(null)
+    setCantidadUsada('')
   }
 
-  function quitarInsumo(insumoId) {
-    setDetalle((previos) => previos.filter((item) => item.insumo_id !== insumoId))
-    setMensaje(null)
+  const quitarInsumo = (id) => {
+    setInsumosAgregados((prev) =>
+      prev.filter((item) => Number(item.insumo_id) !== Number(id))
+    )
   }
 
-  async function manejarEnvio(evento) {
-    evento.preventDefault()
+  const metricas = useMemo(
+    () => calcularMetricas(Number(totalCobrado || 0), insumosAgregados),
+    [totalCobrado, insumosAgregados]
+  )
 
-    const erroresEncontrados = validar(datos, detalle)
-    setErrores(erroresEncontrados)
+  const manejarSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    setMensaje('')
 
-    if (Object.keys(erroresEncontrados).length > 0) {
-      setMensaje({ tipo: 'error', texto: 'Revisa los campos marcados antes de guardar.' })
+    if (producto.trim().length < 2) {
+      setError('Ingresa el nombre del batido o producto.')
+      return
+    }
+    if (Number(cantidad) <= 0) {
+      setError('La cantidad vendida debe ser mayor a 0.')
+      return
+    }
+    if (Number(totalCobrado) < 0 || totalCobrado === '') {
+      setError('Ingresa el total cobrado.')
+      return
+    }
+    if (insumosAgregados.length === 0) {
+      setError('Agrega al menos un insumo utilizado en este batido.')
       return
     }
 
-    setEnviando(true)
-    setMensaje(null)
-
+    setGuardando(true)
     try {
-      const venta = await registrarVenta({ ...datos, insumos: detalle })
-      setVentas((previas) => [...previas, venta])
-      setDatos((previos) => ({ ...estadoInicial(), fecha: previos.fecha }))
-      setDetalle([])
-      setCantidadInsumo('')
-
-      const catalogoActualizado = await listarInsumos()
-      setInsumos(catalogoActualizado)
-      setInsumoSeleccionado(String(catalogoActualizado[0]?.id ?? ''))
-
-      setMensaje({
-        tipo: 'exito',
-        texto: `Venta de "${venta.producto}" registrada. Margen: ${formatearPorcentaje(venta.margen_porcentaje)}.`,
+      await registrarVenta({
+        fecha,
+        producto: producto.trim(),
+        cantidad: Number(cantidad),
+        totalCobrado: Number(totalCobrado),
+        insumos: insumosAgregados,
       })
-    } catch (error) {
-      setMensaje({ tipo: 'error', texto: error.message })
+
+      setProducto('')
+      setCantidad('')
+      setTotalCobrado('')
+      setInsumosAgregados([])
+      setCantidadUsada('')
+      setMensaje('Venta registrada y stock de insumos actualizado en la base de datos.')
+      await cargarTodo()
+    } catch (err) {
+      setError(err.message || 'No se pudo guardar la venta.')
     } finally {
-      setEnviando(false)
+      setGuardando(false)
     }
   }
 
   return (
-    <section className="ventas">
-      <header className="ventas__cabecera">
-        <span className="ventas__etiqueta">Módulo de ventas</span>
-        <h1 className="ventas__titulo">Registro de Ventas</h1>
-        <p className="ventas__descripcion">
-          Registra el producto vendido y los insumos utilizados. El sistema calcula el costo y el
-          margen real para evitar rentabilidad oculta.
-        </p>
-      </header>
-
-      <form className="ventas__formulario" onSubmit={manejarEnvio} noValidate>
-        <div className="ventas__campos">
-          <div className="campo">
-            <label htmlFor="fecha">Fecha</label>
-            <input
-              id="fecha"
-              name="fecha"
-              type="date"
-              value={datos.fecha}
-              onChange={manejarCambio}
-              aria-invalid={Boolean(errores.fecha)}
-              aria-describedby={errores.fecha ? 'error-fecha' : undefined}
-            />
-            {errores.fecha && (
-              <p className="campo__error" id="error-fecha">
-                {errores.fecha}
-              </p>
-            )}
-          </div>
-
-          <div className="campo">
-            <label htmlFor="producto">Producto</label>
-            <input
-              id="producto"
-              name="producto"
-              type="text"
-              placeholder="Ej. Batido de frutilla"
-              value={datos.producto}
-              onChange={manejarCambio}
-              aria-invalid={Boolean(errores.producto)}
-              aria-describedby={errores.producto ? 'error-producto' : undefined}
-            />
-            {errores.producto && (
-              <p className="campo__error" id="error-producto">
-                {errores.producto}
-              </p>
-            )}
-          </div>
-
-          <div className="campo">
-            <label htmlFor="cantidad">Cantidad vendida</label>
-            <input
-              id="cantidad"
-              name="cantidad"
-              type="number"
-              min="1"
-              step="1"
-              placeholder="Ej. 2"
-              value={datos.cantidad}
-              onChange={manejarCambio}
-              aria-invalid={Boolean(errores.cantidad)}
-              aria-describedby={errores.cantidad ? 'error-cantidad' : undefined}
-            />
-            {errores.cantidad && (
-              <p className="campo__error" id="error-cantidad">
-                {errores.cantidad}
-              </p>
-            )}
-          </div>
-
-          <div className="campo">
-            <label htmlFor="totalCobrado">Total cobrado (USD)</label>
-            <input
-              id="totalCobrado"
-              name="totalCobrado"
-              type="number"
-              min="0"
-              step="0.01"
-              placeholder="Ej. 8.50"
-              value={datos.totalCobrado}
-              onChange={manejarCambio}
-              aria-invalid={Boolean(errores.totalCobrado)}
-              aria-describedby={errores.totalCobrado ? 'error-totalCobrado' : undefined}
-            />
-            {errores.totalCobrado && (
-              <p className="campo__error" id="error-totalCobrado">
-                {errores.totalCobrado}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="detalle">
-          <div className="detalle__cabecera">
-            <div>
-              <h2>Insumos utilizados</h2>
-              <p>Se descuentan del stock y quedan congelados en la venta para calcular el costo.</p>
-            </div>
-          </div>
-
-          <div className="detalle__controles">
-            <div className="campo">
-              <label htmlFor="insumo">Insumo</label>
-              <select
-                id="insumo"
-                value={insumoSeleccionado}
-                onChange={(evento) => {
-                  setInsumoSeleccionado(evento.target.value)
-                  setErrorInsumo('')
-                }}
-              >
-                {insumos.length === 0 && <option value="">No hay insumos disponibles</option>}
-                {insumos.map((insumo) => (
-                  <option key={insumo.id} value={insumo.id}>
-                    {insumo.nombre} · stock {insumo.stock_actual} {insumo.unidad_medida} ·{' '}
-                    {formateadorMoneda.format(Number(insumo.costo_unitario))}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="campo">
-              <label htmlFor="cantidadInsumo">Cantidad usada</label>
+    <section className="venta-contenedor" aria-label="Registro de ventas">
+      <div className="venta-tarjeta">
+        <h2>Registrar Venta</h2>
+        <form onSubmit={manejarSubmit} className="venta-formulario">
+          <div className="venta-grid">
+            <label>
+              Fecha
               <input
-                id="cantidadInsumo"
-                type="number"
-                min="0.01"
-                step="0.01"
-                placeholder="Ej. 1.5"
-                value={cantidadInsumo}
-                onChange={(evento) => {
-                  setCantidadInsumo(evento.target.value)
-                  setErrorInsumo('')
-                }}
+                type="date"
+                value={fecha}
+                onChange={(e) => setFecha(e.target.value)}
+                required
               />
+            </label>
+
+            <label>
+              Producto
+              <input
+                type="text"
+                placeholder="Ej. Batido de frutilla"
+                value={producto}
+                onChange={(e) => setProducto(e.target.value)}
+                required
+              />
+            </label>
+
+            <label>
+              Cantidad vendida
+              <input
+                type="number"
+                min="1"
+                step="1"
+                placeholder="Ej. 2"
+                value={cantidad}
+                onChange={(e) => setCantidad(e.target.value)}
+                required
+              />
+            </label>
+
+            <label>
+              Total cobrado (USD)
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Ej. 8.50"
+                value={totalCobrado}
+                onChange={(e) => setTotalCobrado(e.target.value)}
+                required
+              />
+            </label>
+          </div>
+
+          <hr className="venta-separador" />
+
+          <div className="venta-insumos">
+            <h3>Insumos utilizados en este batido</h3>
+            <p className="venta-subtitulo">
+              Selecciona cada ingrediente, indica cuánto se usó y pulsa <strong>+ Agregar</strong>. Puedes añadir varios insumos al mismo batido.
+            </p>
+
+            <div className="venta-insumos__controles">
+              <label>
+                Insumo
+                <select
+                  value={insumoId}
+                  onChange={(e) => setInsumoId(e.target.value)}
+                >
+                  {insumosDisponibles.map((ins) => (
+                    <option key={ins.id} value={ins.id}>
+                      {ins.nombre} · stock {ins.stock_actual} {ins.unidad_medida} · $
+                      {Number(ins.costo_unitario || 0).toFixed(2)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Cantidad usada
+                <input
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="Ej. 1.5"
+                  value={cantidadUsada}
+                  onChange={(e) => setCantidadUsada(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      agregarInsumo()
+                    }
+                  }}
+                />
+              </label>
+
+              <button
+                type="button"
+                className="venta-btn-agregar"
+                onClick={agregarInsumo}
+              >
+                + Agregar
+              </button>
             </div>
 
-            <button type="button" className="boton boton--secundario" onClick={agregarInsumo}>
-              Agregar
+            {insumosAgregados.length === 0 ? (
+              <div className="venta-vacio">
+                Aún no agregas insumos a esta venta.
+              </div>
+            ) : (
+              <table className="venta-tabla-insumos">
+                <thead>
+                  <tr>
+                    <th>Insumo</th>
+                    <th>Cantidad</th>
+                    <th>Costo unit.</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {insumosAgregados.map((item) => (
+                    <tr key={item.insumo_id}>
+                      <td>{item.nombre}</td>
+                      <td>
+                        {item.cantidad_usada} {item.unidad_medida}
+                      </td>
+                      <td>${item.costo_unitario.toFixed(2)}</td>
+                      <td>${(item.cantidad_usada * item.costo_unitario).toFixed(2)}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="venta-btn-quitar"
+                          onClick={() => quitarInsumo(item.insumo_id)}
+                        >
+                          Quitar
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+
+            <div className="venta-resumen">
+              <span>
+                Costo estimado: <strong>${metricas.costo_total.toFixed(2)}</strong>
+              </span>
+              <span>
+                Ganancia estimada: <strong>${metricas.ganancia.toFixed(2)}</strong>
+              </span>
+              <span>
+                Margen estimado: <strong>{metricas.margen_porcentaje.toFixed(2)}%</strong>
+              </span>
+            </div>
+          </div>
+
+          {error && <p className="venta-error">{error}</p>}
+          {mensaje && <p className="venta-exito">{mensaje}</p>}
+
+          <div className="venta-acciones">
+            <button type="submit" className="venta-btn-guardar" disabled={guardando}>
+              {guardando ? 'Guardando...' : 'Guardar Venta'}
             </button>
           </div>
+        </form>
+      </div>
 
-          {errorInsumo && <p className="campo__error">{errorInsumo}</p>}
-          {errores.detalle && <p className="campo__error">{errores.detalle}</p>}
-
-          {detalle.length === 0 ? (
-            <p className="detalle__vacio">Aún no agregas insumos a esta venta.</p>
-          ) : (
-            <table className="detalle__tabla">
+      {ventas.length > 0 && (
+        <div className="venta-tarjeta">
+          <h3>Historial reciente de ventas</h3>
+          <div className="venta-tabla-scroll">
+            <table className="venta-tabla-insumos">
               <thead>
                 <tr>
-                  <th scope="col">Insumo</th>
-                  <th scope="col">Cantidad</th>
-                  <th scope="col">Costo unitario</th>
-                  <th scope="col">Subtotal</th>
-                  <th scope="col"></th>
+                  <th>Fecha</th>
+                  <th>Producto</th>
+                  <th>Cant.</th>
+                  <th>Total</th>
+                  <th>Costo</th>
+                  <th>Ganancia</th>
                 </tr>
               </thead>
               <tbody>
-                {detalle.map((item) => (
-                  <tr key={item.insumo_id}>
-                    <td>{item.nombre}</td>
-                    <td>
-                      {item.cantidad_usada} {item.unidad_medida}
-                    </td>
-                    <td>{formateadorMoneda.format(Number(item.costo_unitario))}</td>
-                    <td>
-                      {formateadorMoneda.format(item.cantidad_usada * Number(item.costo_unitario))}
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        className="detalle__quitar"
-                        onClick={() => quitarInsumo(item.insumo_id)}
-                        aria-label={`Quitar ${item.nombre}`}
-                      >
-                        ×
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-          <div className="detalle__resumen" aria-live="polite">
-            <span>
-              Costo estimado: <strong>{formateadorMoneda.format(metricas.costo_total)}</strong>
-            </span>
-            <span>
-              Ganancia estimada: <strong>{formateadorMoneda.format(metricas.ganancia)}</strong>
-            </span>
-            <span>
-              Margen estimado: <strong>{formatearPorcentaje(metricas.margen_porcentaje)}</strong>
-            </span>
-          </div>
-        </div>
-
-        {mensaje && (
-          <p
-            className={`ventas__mensaje ventas__mensaje--${mensaje.tipo}`}
-            role={mensaje.tipo === 'error' ? 'alert' : 'status'}
-          >
-            {mensaje.texto}
-          </p>
-        )}
-
-        <div className="ventas__acciones">
-          <button type="submit" className="boton boton--primario" disabled={enviando}>
-            {enviando ? 'Guardando…' : 'Guardar Venta'}
-          </button>
-        </div>
-      </form>
-
-      <section className="historial">
-        <div className="historial__cabecera">
-          <h2>Ventas registradas</h2>
-          <span className="historial__total">
-            Total acumulado: <strong>{formateadorMoneda.format(totalAcumulado)}</strong>
-          </span>
-        </div>
-
-        {ventas.length === 0 ? (
-          <p className="historial__vacio">Aún no hay ventas registradas.</p>
-        ) : (
-          <div className="historial__tabla-contenedor">
-            <table className="historial__tabla">
-              <thead>
-                <tr>
-                  <th scope="col">Fecha</th>
-                  <th scope="col">Producto</th>
-                  <th scope="col">Cantidad</th>
-                  <th scope="col">Total cobrado</th>
-                  <th scope="col">Costo</th>
-                  <th scope="col">Margen</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ventas.map((venta) => (
-                  <tr key={venta.id}>
-                    <td>{String(venta.fecha).slice(0, 10)}</td>
-                    <td>{venta.producto}</td>
-                    <td>{venta.cantidad}</td>
-                    <td>{formateadorMoneda.format(Number(venta.total))}</td>
-                    <td>{formateadorMoneda.format(Number(venta.costo_total || 0))}</td>
-                    <td>{formatearPorcentaje(venta.margen_porcentaje)}</td>
+                {ventas.map((v) => (
+                  <tr key={v.id}>
+                    <td>{String(v.fecha).slice(0, 10)}</td>
+                    <td>{v.producto}</td>
+                    <td>{v.cantidad}</td>
+                    <td>${Number(v.total).toFixed(2)}</td>
+                    <td>${Number(v.costo_total || 0).toFixed(2)}</td>
+                    <td>${Number(v.ganancia || 0).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        )}
-      </section>
+        </div>
+      )}
     </section>
   )
 }

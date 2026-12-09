@@ -1,57 +1,42 @@
 import { useState } from "react";
-import { usarApi } from "../services/api";
+
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export default function Login({ onLoginExitoso }) {
   const [email, setEmail] = useState("admin@batidos.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [cargando, setCargando] = useState(false);
 
   const manejarSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
-    // Modo demostración: sin VITE_API_URL no hay backend PHP disponible.
-    if (!usarApi()) {
-      const usuarioDemo = {
-        id: 1,
-        nombre: email.split("@")[0] || "Demo",
-        rol: "Administrador",
-      };
-
-      localStorage.setItem(
-        "sesion_batidos",
-        JSON.stringify({
-          usuario: usuarioDemo,
-          expira_en: Date.now() + 1800 * 1000,
-        }),
-      );
-
-      onLoginExitoso(usuarioDemo);
-      return;
-    }
+    setCargando(true);
 
     try {
-      const res = await fetch("http://localhost:8000/login.php", {
+      const res = await fetch(`${API_URL}/login.php`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
 
-      if (data.ok) {
+      if (res.ok && data.ok) {
         localStorage.setItem(
           "sesion_batidos",
           JSON.stringify({
             usuario: data.usuario,
-            expira_en: data.expira_en,
+            expira_en: data.expira_en || Date.now() + 1800 * 1000,
           }),
         );
         onLoginExitoso(data.usuario);
       } else {
-        setError(data.mensaje);
+        setError(data.mensaje || "Correo o contraseña incorrectos");
       }
     } catch {
-      setError("No se pudo conectar con el servidor PHP");
+      setError("No se pudo conectar con el servidor PHP (puerto 8000)");
+    } finally {
+      setCargando(false);
     }
   };
 
@@ -63,14 +48,10 @@ export default function Login({ onLoginExitoso }) {
         padding: "24px",
         border: "1px solid #ccc",
         borderRadius: "8px",
+        background: "#fff",
       }}
     >
       <h2>Iniciar Sesión - Batidos MVP</h2>
-      {!usarApi() && (
-        <p style={{ fontSize: "0.8rem", color: "#64748b", marginBottom: "12px" }}>
-          Modo demostración: usa cualquier contraseña. Los datos se guardan en este navegador.
-        </p>
-      )}
       <form onSubmit={manejarSubmit}>
         <div style={{ marginBottom: "12px" }}>
           <label>Correo:</label>
@@ -92,9 +73,10 @@ export default function Login({ onLoginExitoso }) {
             style={{ width: "100%", padding: "8px" }}
           />
         </div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <p style={{ color: "red", marginBottom: "10px" }}>{error}</p>}
         <button
           type="submit"
+          disabled={cargando}
           style={{
             width: "100%",
             padding: "10px",
@@ -102,9 +84,10 @@ export default function Login({ onLoginExitoso }) {
             color: "#fff",
             border: "none",
             borderRadius: "4px",
+            cursor: "pointer",
           }}
         >
-          Ingresar
+          {cargando ? "Verificando..." : "Ingresar"}
         </button>
       </form>
     </div>

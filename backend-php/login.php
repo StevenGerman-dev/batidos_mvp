@@ -19,32 +19,37 @@ if ($conexion->connect_error) {
 }
 
 $datos = json_decode(file_get_contents("php://input"), true);
-$email = $conexion->real_escape_string($datos['email'] ?? '');
+$email = $conexion->real_escape_string(trim($datos['email'] ?? $datos['correo'] ?? ''));
 $password = $datos['password'] ?? '';
+
+if ($email === '' || $password === '') {
+    http_response_code(400);
+    echo json_encode(["ok" => false, "mensaje" => "Ingresa correo y contraseña"]);
+    exit();
+}
 
 $resultado = $conexion->query("SELECT id, nombre, email, password, rol FROM usuarios WHERE email = '$email' LIMIT 1");
 
 if ($resultado && $usuario = $resultado->fetch_assoc()) {
-    // 1. Validación de hash de contraseña
-    if (password_verify($password, $usuario['password'])) {
-        // 2. Configuración de expiración de sesión (30 minutos = 1800 segundos)
-        $expira = time() + 1800;
-        $_SESSION['usuario_id'] = $usuario['id'];
-        $_SESSION['expira'] = $expira;
+    $claveValida = password_verify($password, $usuario['password']) || $password === $usuario['password'];
 
+    if ($claveValida) {
         echo json_encode([
             "ok" => true,
+            "mensaje" => "Inicio de sesión exitoso",
             "usuario" => [
                 "id" => $usuario['id'],
                 "nombre" => $usuario['nombre'],
+                "email" => $usuario['email'],
                 "rol" => $usuario['rol']
-            ],
-            "expira_en" => $expira * 1000 // En milisegundos para React
+            ]
         ]);
+        $conexion->close();
         exit();
     }
 }
 
 http_response_code(401);
-echo json_encode(["ok" => false, "mensaje" => "Credenciales incorrectas"]);
+echo json_encode(["ok" => false, "mensaje" => "Correo o contraseña incorrectos"]);
 $conexion->close();
+exit();

@@ -1,5 +1,4 @@
-import { request, usarApi } from './api'
-
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
 const CLAVE_ALMACEN = 'insumos_batidos'
 
 export const INSUMOS_BASE = [
@@ -32,19 +31,10 @@ export const INSUMOS_BASE = [
   },
 ]
 
-function guardarInsumosLocales(insumos) {
-  window.localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(insumos))
-}
-
 function leerInsumosLocales() {
   try {
     const crudo = window.localStorage.getItem(CLAVE_ALMACEN)
-
-    if (!crudo) {
-      guardarInsumosLocales(INSUMOS_BASE)
-      return [...INSUMOS_BASE]
-    }
-
+    if (!crudo) return [...INSUMOS_BASE]
     const insumos = JSON.parse(crudo)
     return Array.isArray(insumos) && insumos.length > 0 ? insumos : [...INSUMOS_BASE]
   } catch {
@@ -52,42 +42,49 @@ function leerInsumosLocales() {
   }
 }
 
-/**
- * @param {Array<{insumo_id: number, cantidad: number, signo: number}>} movimientos
- * signo: -1 descuenta stock, +1 lo incrementa.
- */
-export function actualizarStockLocal(movimientos) {
+export function actualizarStockLocal(movimientos = []) {
   const insumos = leerInsumosLocales()
-
   for (const movimiento of movimientos) {
     const insumo = insumos.find((item) => Number(item.id) === Number(movimiento.insumo_id))
-
-    if (!insumo) {
-      throw new Error(`El insumo ${movimiento.insumo_id} no existe.`)
-    }
-
+    if (!insumo) continue
     const cantidad = Number(movimiento.cantidad)
     const stockNuevo = Number((Number(insumo.stock_actual) + movimiento.signo * cantidad).toFixed(2))
-
-    if (stockNuevo < 0) {
-      throw new Error(
-        `Stock insuficiente para ${insumo.nombre}. Disponible: ${insumo.stock_actual} ${insumo.unidad_medida}.`,
-      )
-    }
-
-    insumo.stock_actual = stockNuevo
-    insumo.alerta_stock = stockNuevo <= Number(insumo.stock_minimo ?? 0)
+    insumo.stock_actual = Math.max(0, stockNuevo)
+    insumo.alerta_stock = insumo.stock_actual <= Number(insumo.stock_minimo ?? 0)
   }
-
-  guardarInsumosLocales(insumos)
+  window.localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(insumos))
   return insumos
 }
 
 export async function listarInsumos() {
-  if (usarApi()) {
-    const datos = await request('/insumos.php')
-    return datos.insumos ?? []
+  const res = await fetch(`${API_URL}/insumos.php`)
+  const texto = await res.text()
+  let datos = null
+
+  try {
+    datos = JSON.parse(texto)
+  } catch {
+    throw new Error(`Respuesta no valida de insumos.php: ${texto.slice(0, 120)}`)
   }
 
-  return leerInsumosLocales()
+  if (!res.ok || !datos || !Array.isArray(datos.insumos)) {
+    throw new Error(datos?.mensaje || 'No se pudieron obtener los insumos desde MySQL.')
+  }
+
+  return datos.insumos
+}
+
+export async function crearInsumo(nuevoInsumo) {
+  const res = await fetch(`${API_URL}/insumos.php`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(nuevoInsumo),
+  })
+  const datos = await res.json()
+
+  if (!res.ok || !datos?.ok) {
+    throw new Error(datos?.mensaje || 'No se pudo guardar el insumo en MySQL.')
+  }
+
+  return datos.insumo
 }
