@@ -382,3 +382,531 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* RENOVACIÓN VISUAL DEL DASHBOARD */
+
+.ganancias {
+  --verde: #087f5b;
+  --verde-oscuro: #064e3b;
+  --naranja: #ea580c;
+  --texto: #18352b;
+  --borde: #e0ebe5;
+
+  width: min(1400px, 100%);
+  gap: 1.5rem;
+  padding: clamp(12px, 2vw, 28px);
+  background: #f3f7f4;
+  border-radius: 24px;
+  font-family: "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.ganancias *,
+.ganancias *::before,
+.ganancias *::after {
+  box-sizing: border-box;
+}
+
+/* CABECERA */
+
+.ganancias__cabecera {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg, #064e3b, #087f5b, #15966d
+  );
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px #064e3b25;
+}
+
+.ganancias__cabecera::after {
+  content: "";
+  position: absolute;
+  right: -55px;
+  top: -115px;
+  width: 300px;
+  height: 300px;
+  border: 40px solid #ffffff12;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ganancias__cabecera h1 {
+  position: relative;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.ganancias__cabecera p {
+  color: #dcfce7;
+  line-height: 1.65;
+}
+
+.ganancias__etiqueta {
+  color: #bbf7d0;
+}
+
+/* PANELES */
+
+.ganancias__panel {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 26px);
+  box-shadow: 0 5px 20px #103c2610;
+}
+
+.ganancias__panel-titulo h2 {
+  font-size: 18px;
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.ganancias__panel-titulo > span {
+  color: var(--verde);
+}
+
+/* TARJETAS DE INDICADORES */
+
+.ganancias__tarjetas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ganancias__tarjeta {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 130px;
+  justify-content: center;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #123c2610;
+  transition: transform .22s, box-shadow .22s;
+}
+
+.ganancias__tarjeta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 5px;
+  background: #22a879;
+  border-radius: 0 5px 5px 0;
+}
+
+.ganancias__tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #123c261c;
+}
+
+.ganancias__tarjeta span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64766d;
+}
+
+.ganancias__tarjeta strong {
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 750;
+  color: var(--texto);
+  letter-spacing: -.5px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ganancias__tarjeta:nth-child(2)::before,
+.ganancias__tarjeta:nth-child(4)::before,
+.ganancias__tarjeta:nth-child(5)::before {
+  background: #f59e0b;
+}
+
+.ganancias__tarjeta--destacada {
+  background: linear-gradient(
+    135deg, #064e3b, #087f5b
+  );
+  border-color: transparent;
+}
+
+.ganancias__tarjeta--destacada span {
+  color: #dcfce7;
+}
+
+.ganancias__tarjeta--destacada strong {
+  color: #ffffff;
+}
+
+.ganancias__tarjeta--negativa {
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.ganancias__tarjeta--negativa span,
+.ganancias__tarjeta--negativa strong {
+  color: #be123c;
+}
+
+.ganancias__tarjeta--negativa::before {
+  background: #e11d48;
+}
+
+/* BOTONES Y FILTROS */
+
+.ganancias .boton {
+  border-radius: 12px;
+  padding: 12px 18px;
+  transition: background .2s;
+}
+
+.ganancias .boton--primario {
+  background: var(--verde);
+  color: white;
+}
+
+.ganancias .boton--primario:hover:not(:disabled) {
+  background: var(--verde-oscuro);
+}
+
+.ganancias .boton--secundario {
+  background: #f0fdf4;
+  color: var(--verde-oscuro);
+  border-color: #bbdcc8;
+}
+
+.ganancias__atajos button {
+  background: #edf8f1;
+  color: #166534;
+  border: 1px solid #cce6d5;
+  padding: 8px 15px;
+  font-weight: 600;
+}
+
+.ganancias__atajos button:hover {
+  background: #d6f0df;
+}
+
+.ganancias input,
+.ganancias select {
+  min-height: 44px;
+  border: 1px solid #d6e4da;
+  background: #f9fcfa;
+  border-radius: 12px;
+}
+
+.ganancias input:focus,
+.ganancias select:focus {
+  border-color: #169b70;
+  box-shadow: 0 0 0 3px #169b7020;
+}
+
+.ganancias button:focus-visible {
+  outline: 3px solid #35bc91;
+  outline-offset: 3px;
+}
+
+/* GRÁFICOS */
+
+.ganancias__barras {
+  gap: 20px;
+}
+
+.ganancias__barra {
+  grid-template-columns: 115px minmax(0, 1fr) 115px;
+}
+
+.ganancias__barra-pista {
+  height: 18px;
+  background: #edf3ef;
+}
+
+.ganancias__barra-relleno {
+  transition: width .65s ease;
+}
+
+.ganancias__barra-relleno--ingreso {
+  background: linear-gradient(90deg, #0d9488, #2dd4bf);
+}
+
+.ganancias__barra-relleno--costo {
+  background: linear-gradient(90deg, #ea580c, #fbbf24);
+}
+
+.ganancias__barra-relleno--neto {
+  background: linear-gradient(90deg, #047857, #34d399);
+}
+
+/* TABLAS Y REGISTROS */
+
+.ganancias__columnas {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 20px;
+}
+
+.ganancias__tabla th {
+  background: #edf7f0;
+  color: var(--verde-oscuro);
+  padding: 12px;
+}
+
+.ganancias__tabla td {
+  padding: 13px 12px;
+}
+
+.ganancias__tabla tbody tr:nth-child(even) {
+  background: #f7fbf8;
+}
+
+.ganancias__tabla tbody tr:hover {
+  background: #e5f4ea;
+}
+
+.ganancias__lista li {
+  padding: 13px 0;
+}
+
+.ganancias__vacio {
+  background: #f5faf6;
+  border-color: #cce1d2;
+  padding: 24px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 1000px) {
+  .ganancias__tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ganancias__columnas,
+  .ganancias__filtros {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ganancias__tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .ganancias__barra {
+    grid-template-columns: 78px minmax(0, 1fr) 80px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .ganancias__gasto-form {
+    grid-template-columns: 1fr;
+  }
+
+  .ganancias__filtros-acciones {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ganancias * {
+    transition: none !important;
+  }
+}
+/* BATIDOS CARLITOS - GANANCIAS */
+
+#root .ganancias {
+  --verde: #008d40;
+  --verde-oscuro: #004629;
+  --naranja: #ff9500;
+  --texto: #123b27;
+  --borde: #e0e8df;
+
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  gap: 22px;
+  background: transparent;
+}
+
+/* Cabecera compacta */
+
+.ganancias .ganancias__cabecera {
+  background: linear-gradient(135deg, #004629, #008d40);
+  padding: 24px 30px;
+  border-radius: 16px;
+}
+
+.ganancias .ganancias__cabecera h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.ganancias .ganancias__etiqueta {
+  color: #ffd400;
+}
+
+.ganancias .ganancias__cabecera p {
+  color: #e5f5e9;
+  max-width: none;
+  font-size: 15px;
+}
+
+/* Paneles */
+
+.ganancias .ganancias__panel {
+  padding: 20px 24px;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+/* Indicadores económicos */
+
+.ganancias .ganancias__tarjetas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ganancias .ganancias__tarjeta {
+  background: #eaf5ec;
+  border: 1px solid #d4e5d6;
+  border-left: 6px solid #008d40;
+  border-radius: 15px;
+  padding: 18px;
+  min-height: 110px;
+}
+
+.ganancias .ganancias__tarjeta::before {
+  display: none;
+}
+
+.ganancias .ganancias__tarjeta span {
+  color: #315b43;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ganancias .ganancias__tarjeta strong {
+  color: #064b28;
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 800;
+}
+
+/* Costos y gastos en naranja */
+
+.ganancias .ganancias__tarjeta:nth-child(2),
+.ganancias .ganancias__tarjeta:nth-child(4),
+.ganancias .ganancias__tarjeta:nth-child(5) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+/* Utilidad neta destacada */
+
+.ganancias .ganancias__tarjeta--destacada {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-color: #008d40;
+}
+
+.ganancias .ganancias__tarjeta--destacada span,
+.ganancias .ganancias__tarjeta--destacada strong {
+  color: #ffffff;
+}
+
+/* Valores negativos */
+
+.ganancias .ganancias__tarjeta--negativa {
+  background: #fff1f2;
+  border-left-color: #dc2626;
+}
+
+.ganancias .ganancias__tarjeta--negativa span,
+.ganancias .ganancias__tarjeta--negativa strong {
+  color: #b91c1c;
+}
+
+/* Gráficos más compactos */
+
+.ganancias .ganancias__barras {
+  gap: 12px;
+}
+
+.ganancias .ganancias__barra-pista {
+  height: 14px;
+  background: #e8efe8;
+}
+
+.ganancias .ganancias__barra-relleno--ingreso,
+.ganancias .ganancias__barra-relleno--neto {
+  background: linear-gradient(90deg, #006b32, #22c55e);
+}
+
+.ganancias .ganancias__barra-relleno--costo {
+  background: linear-gradient(90deg, #e87b00, #ffb300);
+}
+
+/* Gastos operativos y detalle por venta */
+
+.ganancias .ganancias__columnas {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+
+.ganancias .ganancias__tabla th {
+  background: #eaf5ec;
+  color: #064b28;
+}
+
+.ganancias .ganancias__tabla {
+  min-width: 480px;
+}
+
+/* Pantallas grandes: ocho indicadores en una fila */
+
+@media (min-width: 1600px) {
+  .ganancias .ganancias__tarjetas {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* Monitores ultrapanorámicos */
+
+@media (min-width: 1900px) {
+  #root .ganancias {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  #root .ganancias > * {
+    grid-column: 1 / -1;
+  }
+
+  #root .ganancias > .ganancias__panel:has(.ganancias__barras) {
+    grid-column: 1;
+  }
+
+  #root .ganancias > .ganancias__columnas {
+    grid-column: 2;
+  }
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 1000px) {
+  .ganancias .ganancias__tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ganancias .ganancias__columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ganancias .ganancias__tarjetas {
+    grid-template-columns: 1fr;
+  }
+}

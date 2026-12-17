@@ -1,5 +1,214 @@
-.inventario{margin:24px auto;padding:24px;max-width:1000px;background:#fff;border:1px solid #dce3e9;border-radius:12px;color:#263238}
-.inventario h2,.inventario h3{margin:0 0 14px}.inventario h3{margin-top:22px}.inventario__nota{font-size:14px;color:#536471;line-height:1.5}
-.inventario__tabla{overflow-x:auto}.inventario table{width:100%;border-collapse:collapse;text-align:left}.inventario th,.inventario td{padding:12px;border-bottom:1px solid #e8edf0}
-.inventario__bajo,.inventario__bien{display:inline-block;padding:5px 9px;border-radius:7px;font-weight:600}.inventario__bajo{background:#ffecdf;color:#9e3618}.inventario__bien{background:#e2f5e7;color:#21633a}
-.inventario__form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}.inventario__form label{display:grid;gap:5px;font-size:14px}.inventario__form input,.inventario__form select{padding:9px;border:1px solid #a7b4c1;border-radius:6px;width:100%}.inventario__form button{border:0;border-radius:7px;padding:12px;background:#2563eb;color:white;cursor:pointer}
+/* BATIDOS CARLITOS - INVENTARIO */
+
+#root .inventario {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #123b27;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    "titulo registro"
+    "tabla formulario"
+    "mensaje mensaje";
+  gap: 18px 24px;
+  align-items: start;
+}
+
+.inventario * {
+  box-sizing: border-box;
+}
+
+/* Encabezados */
+
+.inventario > h2 {
+  grid-area: titulo;
+}
+
+.inventario > h3 {
+  grid-area: registro;
+}
+
+.inventario > h2,
+.inventario > h3 {
+  margin: 0;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #004629, #008d40);
+  color: #ffffff;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+/* Tabla de inventario */
+
+.inventario__tabla {
+  grid-area: tabla;
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  padding: 20px;
+  overflow-x: auto;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.06);
+}
+
+.inventario table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 16px;
+}
+
+.inventario th {
+  background: #eaf5ec;
+  color: #064b28;
+  font-weight: 700;
+  padding: 16px 12px;
+}
+
+.inventario td {
+  padding: 18px 12px;
+  border-bottom: 1px solid #e0e8df;
+}
+
+.inventario tbody tr:nth-child(even) {
+  background: #f7faf7;
+}
+
+.inventario tbody tr:hover {
+  background: #eef6ee;
+}
+
+/* Estado de los insumos */
+
+.inventario__bien,
+.inventario__bajo {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inventario__bien {
+  background: #e2f5e7;
+  color: #006b32;
+}
+
+.inventario__bajo {
+  background: #fff0df;
+  color: #b45309;
+}
+
+/* Formulario de registro */
+
+.inventario__form {
+  grid-area: formulario;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.06);
+}
+
+.inventario__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #123b27;
+  min-width: 0;
+}
+
+.inventario__form input,
+.inventario__form select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: #fafbf8;
+  color: #123b27;
+  border: 1px solid #d4dfd4;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.inventario__form input:focus,
+.inventario__form select:focus {
+  outline: none;
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+/* Botón añadir */
+
+.inventario__form button {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: #ffffff;
+  margin-top: 8px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inventario__form button:hover {
+  background: #004629;
+}
+
+/* Mensajes */
+
+.inventario > p[role="status"] {
+  grid-area: mensaje;
+  background: #ffffff;
+  border: 1px solid #d4dfd4;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 0;
+}
+
+.inventario > p:not([role]) {
+  grid-area: tabla;
+  padding: 20px;
+}
+
+.inventario__nota {
+  font-size: 14px;
+  color: #536451;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 1000px) {
+  #root .inventario {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "titulo"
+      "tabla"
+      "registro"
+      "formulario"
+      "mensaje";
+  }
+}
+
+@media (max-width: 550px) {
+  .inventario__form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .inventario__tabla {
+    padding: 12px;
+  }
+}

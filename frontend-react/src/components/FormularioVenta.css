@@ -167,3 +167,205 @@
 .venta-tabla-scroll {
   overflow-x: auto;
 }
+/* DISEÑO BATIDOS CARLITOS - VENTAS */
+
+#root .venta-contenedor {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.venta-contenedor * {
+  box-sizing: border-box;
+}
+
+.venta-contenedor .venta-tarjeta {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.06);
+}
+
+/* Encabezados verdes */
+
+.venta-contenedor .venta-tarjeta > h2,
+.venta-contenedor .venta-tarjeta > h3 {
+  background: linear-gradient(135deg, #004629, #008d40);
+  color: #ffffff;
+  padding: 20px 24px;
+  margin: 0 0 24px;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.venta-contenedor .venta-insumos h3 {
+  color: #064b28;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Campos del formulario */
+
+.venta-formulario label {
+  color: #123b27;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.venta-formulario input,
+.venta-formulario select {
+  background: #fafbf8;
+  border: 1px solid #d4dfd4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.venta-formulario input:focus,
+.venta-formulario select:focus {
+  outline: none;
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+.venta-insumos__controles {
+  grid-template-columns: minmax(0, 2fr)
+                         minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+/* Botón agregar */
+
+.venta-contenedor .venta-btn-agregar {
+  background: #e87b00;
+  color: #ffffff;
+  border-radius: 10px;
+  height: 44px;
+}
+
+.venta-contenedor .venta-btn-agregar:hover {
+  background: #c96800;
+}
+
+/* Resumen económico */
+
+.venta-contenedor .venta-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.venta-resumen span {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #eaf5ec;
+  border-left: 5px solid #008d40;
+  color: #064b28;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.venta-resumen span:first-child {
+  background: #fff1df;
+  border-left-color: #ff9500;
+  color: #925000;
+}
+
+.venta-resumen strong {
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Botón guardar */
+
+.venta-contenedor .venta-btn-guardar {
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: white;
+  border-radius: 12px;
+  padding: 14px 30px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.venta-contenedor .venta-btn-guardar:hover:not(:disabled) {
+  background: #004629;
+}
+
+.venta-btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tablas */
+
+.venta-contenedor .venta-tabla-insumos {
+  width: 100%;
+  font-size: 15px;
+}
+
+.venta-contenedor .venta-tabla-insumos th {
+  background: #eaf5ec;
+  color: #064b28;
+  font-weight: 700;
+  padding: 14px 10px;
+}
+
+.venta-contenedor .venta-tabla-insumos td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e5ebe5;
+}
+
+.venta-tabla-insumos tbody tr:nth-child(even) {
+  background: #f7faf7;
+}
+
+.venta-tabla-insumos tbody tr:hover {
+  background: #eef6ee;
+}
+
+.venta-tabla-scroll > table {
+  min-width: 560px;
+}
+
+/* Estado vacío */
+
+.venta-contenedor .venta-vacio {
+  background: #f5f9f5;
+  color: #617367;
+  border-color: #c8ddcd;
+  padding: 20px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 1100px) {
+  #root .venta-contenedor {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .venta-contenedor .venta-grid,
+  .venta-contenedor .venta-resumen,
+  .venta-contenedor .venta-insumos__controles {
+    grid-template-columns: 1fr;
+  }
+
+  .venta-contenedor .venta-tarjeta {
+    padding: 16px;
+  }
+}

@@ -330,3 +330,504 @@
     grid-template-columns: 1fr;
   }
 }
+/* BATIDOS CARLITOS - HISTORIAL */
+
+#root .historial {
+  width: 100%;
+  max-width: none;
+  gap: 22px;
+  color: #123b27;
+}
+
+.historial * {
+  box-sizing: border-box;
+}
+
+/* Cabecera verde */
+
+.historial .historial__cabecera {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.12);
+}
+
+.historial .historial__cabecera h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.historial .historial__etiqueta {
+  color: #ffd400;
+}
+
+.historial .historial__cabecera p {
+  color: #e5f5e9;
+  font-size: 15px;
+  max-width: none;
+}
+
+/* Filtros */
+
+.historial .historial__filtros {
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  padding: 20px 24px;
+  gap: 18px;
+}
+
+.historial__filtros .campo label {
+  color: #123b27;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.historial__filtros .campo input {
+  background: #fafbf8;
+  color: #123b27;
+  border: 1px solid #d4dfd4;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.historial__filtros .campo input:focus {
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+.historial__filtros-acciones .boton--primario {
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: #ffffff;
+}
+
+.historial__filtros-acciones .boton--primario:hover {
+  background: #004629;
+}
+
+.historial__filtros-acciones .boton--secundario {
+  background: #eaf5ec;
+  color: #064b28;
+  border: 1px solid #d4dfd4;
+}
+
+/* Tarjetas de indicadores */
+
+.historial .historial__tarjetas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.historial .historial__tarjeta {
+  background: #eaf5ec;
+  border: 1px solid #d4e5d6;
+  border-left: 6px solid #008d40;
+  border-radius: 15px;
+  padding: 22px 24px;
+}
+
+.historial .historial__tarjeta:nth-child(2) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+.historial .historial__tarjeta:nth-child(3) {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-color: #008d40;
+}
+
+.historial .historial__tarjeta span {
+  color: #315b43;
+  font-size: 15px;
+  font-weight: 650;
+  text-transform: none;
+}
+
+.historial .historial__tarjeta strong {
+  color: #064b28;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.historial .historial__tarjeta:nth-child(3) span,
+.historial .historial__tarjeta:nth-child(3) strong {
+  color: #ffffff;
+}
+
+/* Panel de transacciones */
+
+.historial .historial__lista {
+  padding: 24px;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.historial .historial__lista-cabecera h2 {
+  color: #064b28;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+/* Transacciones distribuidas horizontalmente */
+
+.historial .historial__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.historial .historial__item {
+  min-width: 0;
+  background: #f5f9f5;
+  border: 1px solid #dce8dd;
+  border-left: 5px solid #008d40;
+  border-radius: 14px;
+  padding: 20px;
+  transition: box-shadow .2s;
+}
+
+.historial .historial__item:hover {
+  box-shadow: 0 6px 16px rgba(6, 75, 40, 0.10);
+}
+
+.historial .historial__producto {
+  color: #064b28;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.historial .historial__montos strong {
+  color: #064b28;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.historial .historial__fecha,
+.historial .historial__cantidad {
+  color: #52665a;
+  font-size: 14px;
+}
+
+/* Indicadores de ganancia */
+
+.historial .historial__chip--positivo {
+  background: #dcf5e4;
+  color: #006b32;
+  padding: 8px 12px;
+}
+
+.historial .historial__chip--negativo {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 12px;
+}
+
+/* Botón ver detalle */
+
+.historial .historial__detalle-boton {
+  background: #eaf5ec;
+  color: #064b28;
+  border: 1px solid #c4ddca;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.historial .historial__detalle-boton:hover {
+  background: #008d40;
+  color: #ffffff;
+}
+
+.historial .historial__detalle-boton:focus-visible {
+  outline-color: #008d40;
+}
+
+/* Tabla de insumos utilizados */
+
+.historial .historial__detalle th {
+  background: #e1f0e5;
+  color: #064b28;
+  padding: 12px;
+}
+
+.historial .historial__detalle td {
+  padding: 12px;
+}
+
+.historial .historial__vacio {
+  background: #f5f9f5;
+  color: #617367;
+  border-color: #d4dfd4;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 1000px) {
+  .historial .historial__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .historial .historial__tarjetas,
+  .historial .historial__filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .historial .historial__fila {
+    flex-wrap: wrap;
+  }
+}/* BATIDOS CARLITOS - HISTORIAL */
+
+#root .historial {
+  width: 100%;
+  max-width: none;
+  gap: 22px;
+  color: #123b27;
+}
+
+.historial * {
+  box-sizing: border-box;
+}
+
+/* Cabecera verde */
+
+.historial .historial__cabecera {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.12);
+}
+
+.historial .historial__cabecera h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.historial .historial__etiqueta {
+  color: #ffd400;
+}
+
+.historial .historial__cabecera p {
+  color: #e5f5e9;
+  font-size: 15px;
+  max-width: none;
+}
+
+/* Filtros */
+
+.historial .historial__filtros {
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  padding: 20px 24px;
+  gap: 18px;
+}
+
+.historial__filtros .campo label {
+  color: #123b27;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.historial__filtros .campo input {
+  background: #fafbf8;
+  color: #123b27;
+  border: 1px solid #d4dfd4;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.historial__filtros .campo input:focus {
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+.historial__filtros-acciones .boton--primario {
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: #ffffff;
+}
+
+.historial__filtros-acciones .boton--primario:hover {
+  background: #004629;
+}
+
+.historial__filtros-acciones .boton--secundario {
+  background: #eaf5ec;
+  color: #064b28;
+  border: 1px solid #d4dfd4;
+}
+
+/* Tarjetas de indicadores */
+
+.historial .historial__tarjetas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.historial .historial__tarjeta {
+  background: #eaf5ec;
+  border: 1px solid #d4e5d6;
+  border-left: 6px solid #008d40;
+  border-radius: 15px;
+  padding: 22px 24px;
+}
+
+.historial .historial__tarjeta:nth-child(2) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+.historial .historial__tarjeta:nth-child(3) {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-color: #008d40;
+}
+
+.historial .historial__tarjeta span {
+  color: #315b43;
+  font-size: 15px;
+  font-weight: 650;
+  text-transform: none;
+}
+
+.historial .historial__tarjeta strong {
+  color: #064b28;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.historial .historial__tarjeta:nth-child(3) span,
+.historial .historial__tarjeta:nth-child(3) strong {
+  color: #ffffff;
+}
+
+/* Panel de transacciones */
+
+.historial .historial__lista {
+  padding: 24px;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.historial .historial__lista-cabecera h2 {
+  color: #064b28;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+/* Transacciones distribuidas horizontalmente */
+
+.historial .historial__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.historial .historial__item {
+  min-width: 0;
+  background: #f5f9f5;
+  border: 1px solid #dce8dd;
+  border-left: 5px solid #008d40;
+  border-radius: 14px;
+  padding: 20px;
+  transition: box-shadow .2s;
+}
+
+.historial .historial__item:hover {
+  box-shadow: 0 6px 16px rgba(6, 75, 40, 0.10);
+}
+
+.historial .historial__producto {
+  color: #064b28;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.historial .historial__montos strong {
+  color: #064b28;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.historial .historial__fecha,
+.historial .historial__cantidad {
+  color: #52665a;
+  font-size: 14px;
+}
+
+/* Indicadores de ganancia */
+
+.historial .historial__chip--positivo {
+  background: #dcf5e4;
+  color: #006b32;
+  padding: 8px 12px;
+}
+
+.historial .historial__chip--negativo {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 12px;
+}
+
+/* Botón ver detalle */
+
+.historial .historial__detalle-boton {
+  background: #eaf5ec;
+  color: #064b28;
+  border: 1px solid #c4ddca;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.historial .historial__detalle-boton:hover {
+  background: #008d40;
+  color: #ffffff;
+}
+
+.historial .historial__detalle-boton:focus-visible {
+  outline-color: #008d40;
+}
+
+/* Tabla de insumos utilizados */
+
+.historial .historial__detalle th {
+  background: #e1f0e5;
+  color: #064b28;
+  padding: 12px;
+}
+
+.historial .historial__detalle td {
+  padding: 12px;
+}
+
+.historial .historial__vacio {
+  background: #f5f9f5;
+  color: #617367;
+  border-color: #d4dfd4;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 1000px) {
+  .historial .historial__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .historial .historial__tarjetas,
+  .historial .historial__filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .historial .historial__fila {
+    flex-wrap: wrap;
+  }
+}

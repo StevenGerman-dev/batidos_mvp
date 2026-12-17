@@ -175,3 +175,326 @@ code {
   text-align: left;
   flex: 1;
 }
+/* DASHBOARD A PANTALLA COMPLETA */
+
+#root:has(.carlitos) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: none;
+  background: #f5f8f5;
+}
+
+#root:has(.carlitos) .app {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#root .carlitos {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* MENÚ SUPERIOR */
+
+#root:has(.carlitos) .app-header {
+  background: #ffffff;
+  color: #064e3b;
+  padding: 16px 30px;
+}
+
+#root:has(.carlitos) .app-nav {
+  padding: 12px 30px;
+  background: #ffffff;
+}
+
+#root:has(.carlitos) .app-nav button {
+  color: #064e3b;
+  background: #edf7ef;
+}
+
+#root:has(.carlitos) .app-nav .app-nav__activo {
+  background: #087f53;
+  color: #ffffff;
+}
+
+/* PANTALLAS GRANDES */
+
+@media (min-width: 1400px) {
+  #root .carlitos-hero {
+    min-height: 350px;
+  }
+
+  #root .carlitos-escena {
+    height: 320px;
+  }
+
+  #root .carlitos-vaso {
+    width: min(300px, 65%);
+  }
+
+  #root .carlitos-fresa {
+    width: 125px;
+  }
+
+  #root .carlitos-mango {
+    width: 155px;
+  }
+
+  #root .carlitos-banano {
+    width: 170px;
+  }
+
+  #root .carlitos-kpi {
+    min-height: 130px;
+    padding: 24px;
+  }
+
+  #root .carlitos-barras {
+    height: 320px;
+  }
+}
+/* AJUSTAR COMPOSICIÓN DE LA CABECERA */
+
+#root .carlitos {
+  padding: 16px 24px;
+  min-width: 0;
+}
+
+#root .carlitos-hero {
+  grid-template-columns: minmax(0, 560px) minmax(0, 520px);
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  min-height: 340px;
+}
+
+#root .carlitos-marca {
+  text-align: left;
+}
+
+#root .carlitos-escena {
+  width: 100%;
+  max-width: 520px;
+  height: 310px;
+  margin: 0 auto;
+}
+
+#root .carlitos-vaso {
+  width: min(280px, 65%);
+}
+
+#root .carlitos-fresa {
+  width: 115px;
+  left: 12%;
+  top: 10%;
+}
+
+#root .carlitos-mango {
+  width: 140px;
+  left: 4%;
+  bottom: 8%;
+}
+
+#root .carlitos-banano {
+  width: 150px;
+  right: 4%;
+  bottom: 15%;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 760px) {
+  #root .carlitos {
+    padding: 10px;
+  }
+
+  #root .carlitos-hero {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #root .carlitos-marca {
+    text-align: center;
+  }
+
+  #root .carlitos-escena {
+    height: 240px;
+  }
+
+  #root .carlitos-vaso {
+    width: min(210px, 65%);
+  }
+
+  #root .carlitos-fresa,
+  #root .carlitos-mango,
+  #root .carlitos-banano {
+    width: 27%;
+  }
+}
+/* MENÚ PRINCIPAL MÁS GRANDE */
+
+#root .app-nav {
+  gap: 14px;
+  padding: 16px 30px;
+  justify-content: center;
+}
+
+#root .app-nav button {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 14px 25px;
+  border-radius: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#root .app-nav button:hover {
+  transform: translateY(-3px);
+  background: #d1fae5;
+  color: #064e3b;
+}
+
+#root .app-nav .app-nav__activo {
+  background: #087f53;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  #root .app-nav button {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+}
+#root header.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  background: #faf7f2;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 15px;
+}
+
+.app-marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #064b28;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.app-logo {
+  display: block;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  background-image: url('./assets/carlitos-frutas.png');
+  background-size: 200% 200%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+}
+
+.app-cuenta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-usuario {
+  color: #123b27;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+#root .app-cuenta button {
+  color: #ea580c;
+  background: transparent;
+  border: none;
+  border-left: 1px solid #b7c9bd;
+  border-radius: 0;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+#root:has(.carlitos) nav.app-nav button {
+  font-size: 21px;
+  font-weight: 700;
+  padding: 12px 26px;
+}
+
+@media (max-width: 650px) {
+  #root header.app-header {
+    flex-wrap: wrap;
+    padding: 10px 15px;
+  }
+
+  .app-marca {
+    font-size: 23px;
+  }
+
+  .app-usuario {
+    font-size: 15px;
+  }
+}
+/* Diseño general de Batidos Carlitos */
+#root:has(.app-nav) {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  border: none;
+  background: #faf7f2;
+}
+
+/* Menú idéntico en todos los módulos */
+#root:has(.app-nav) nav.app-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px 20px;
+  background: #faf7f2;
+}
+
+#root:has(.app-nav) nav.app-nav button {
+  background: transparent;
+  color: #123b27;
+  font-size: 21px;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+}
+
+#root:has(.app-nav) nav.app-nav button:hover {
+  background: #e3efe3;
+  color: #064b28;
+}
+
+#root:has(.app-nav) nav.app-nav .app-nav__activo {
+  background: linear-gradient(135deg, #007537, #005529);
+  color: white;
+}
+
+/* Contenido a pantalla completa */
+#root main.app {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 20px;
+  align-items: flex-start;
+}
+
+#root main.app > * {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}

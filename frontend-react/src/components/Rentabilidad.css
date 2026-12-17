@@ -257,3 +257,218 @@
     grid-template-columns: 1fr;
   }
 }
+/* BATIDOS CARLITOS - RENTABILIDAD */
+
+#root .rentabilidad {
+  width: 100%;
+  max-width: none;
+  gap: 22px;
+  color: #123b27;
+}
+
+.rentabilidad * {
+  box-sizing: border-box;
+}
+
+/* Cabecera verde */
+
+.rentabilidad .rentabilidad__cabecera {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.12);
+}
+
+.rentabilidad .rentabilidad__cabecera h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.rentabilidad .rentabilidad__etiqueta {
+  color: #ffd400;
+  font-weight: 700;
+}
+
+.rentabilidad .rentabilidad__cabecera p {
+  color: #e5f5e9;
+  max-width: none;
+  font-size: 15px;
+}
+
+/* Filtros horizontales */
+
+.rentabilidad .rentabilidad__filtros {
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  padding: 20px 24px;
+  gap: 18px;
+}
+
+.rentabilidad__filtros .campo label {
+  color: #123b27;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rentabilidad__filtros .campo input {
+  background: #fafbf8;
+  border: 1px solid #d4dfd4;
+  border-radius: 10px;
+  padding: 12px;
+  color: #123b27;
+}
+
+.rentabilidad__filtros .campo input:focus {
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+.rentabilidad__filtros-acciones .boton--primario {
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: white;
+}
+
+.rentabilidad__filtros-acciones .boton--primario:hover {
+  background: #004629;
+}
+
+.rentabilidad__filtros-acciones .boton--secundario {
+  background: #eaf5ec;
+  color: #064b28;
+  border: 1px solid #d4dfd4;
+}
+
+/* Seis indicadores horizontales */
+
+.rentabilidad .rentabilidad__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rentabilidad .rentabilidad__tarjeta {
+  min-width: 0;
+  background: #eaf5ec;
+  border: 1px solid #d4e5d6;
+  border-left: 6px solid #008d40;
+  border-radius: 15px;
+  padding: 22px 18px;
+  min-height: 125px;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(6, 75, 40, 0.06);
+}
+
+.rentabilidad .rentabilidad__tarjeta span {
+  color: #315b43;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.rentabilidad .rentabilidad__tarjeta strong {
+  color: #064b28;
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 800;
+}
+
+/* Costo total en naranja */
+
+.rentabilidad .rentabilidad__tarjeta:nth-child(2) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+/* Ventas analizadas en naranja */
+
+.rentabilidad .rentabilidad__tarjeta:nth-child(5) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+/* Margen global destacado */
+
+.rentabilidad .rentabilidad__tarjeta--destacada {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-color: #008d40;
+}
+
+.rentabilidad .rentabilidad__tarjeta--destacada span,
+.rentabilidad .rentabilidad__tarjeta--destacada strong {
+  color: #ffffff;
+}
+
+/* Producto más rentable */
+
+.rentabilidad .rentabilidad__tarjeta:last-child strong {
+  font-size: 22px;
+}
+
+/* Tabla de rentabilidad */
+
+.rentabilidad .rentabilidad__tabla-contenedor {
+  padding: 22px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+.rentabilidad .rentabilidad__tabla-cabecera h2 {
+  color: #064b28;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.rentabilidad .rentabilidad__tabla {
+  width: 100%;
+  min-width: 760px;
+  font-size: 15px;
+}
+
+.rentabilidad .rentabilidad__tabla th {
+  background: #eaf5ec;
+  color: #064b28;
+  font-size: 13px;
+  padding: 16px;
+}
+
+.rentabilidad .rentabilidad__tabla td {
+  color: #123b27;
+  padding: 18px 16px;
+}
+
+.rentabilidad__tabla tbody tr:nth-child(even) {
+  background: #f7faf7;
+}
+
+.rentabilidad__tabla tbody tr:hover {
+  background: #eef6ee;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 1200px) {
+  .rentabilidad .rentabilidad__tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .rentabilidad .rentabilidad__tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rentabilidad .rentabilidad__filtros {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .rentabilidad .rentabilidad__tarjetas {
+    grid-template-columns: 1fr;
+  }
+}

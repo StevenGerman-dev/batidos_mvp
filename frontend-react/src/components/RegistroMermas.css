@@ -287,3 +287,226 @@
     grid-template-columns: 1fr;
   }
 }
+/* BATIDOS CARLITOS - MERMAS */
+
+#root .mermas {
+  width: 100%;
+  max-width: none;
+  gap: 22px;
+  color: #123b27;
+}
+
+.mermas * {
+  box-sizing: border-box;
+}
+
+/* Cabecera verde */
+
+.mermas .mermas__cabecera {
+  background: linear-gradient(135deg, #004629, #008d40);
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 5px 18px rgba(6, 75, 40, 0.12);
+}
+
+.mermas .mermas__cabecera h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.mermas .mermas__etiqueta {
+  color: #ffd400;
+}
+
+.mermas .mermas__cabecera p {
+  color: #e5f5e9;
+  max-width: none;
+  font-size: 15px;
+}
+
+/* Distribución horizontal */
+
+.mermas .mermas__diseno {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Formulario en dos columnas */
+
+.mermas .mermas__formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.mermas__formulario > h2,
+.mermas__formulario > .mermas__stock,
+.mermas__formulario > .ventas__mensaje,
+.mermas__formulario > button,
+.mermas__formulario > .campo:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* Encabezados de los paneles */
+
+.mermas .mermas__formulario h2,
+.mermas .mermas__resumen h2,
+.mermas .mermas__historial-cabecera h2 {
+  color: #064b28;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+/* Campos */
+
+.mermas__formulario .campo {
+  min-width: 0;
+}
+
+.mermas__formulario .campo label {
+  color: #123b27;
+  font-size: 15px;
+}
+
+.mermas__formulario input,
+.mermas__formulario select,
+.mermas__formulario textarea {
+  background: #fafbf8;
+  border: 1px solid #d4dfd4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #123b27;
+}
+
+.mermas__formulario input:focus,
+.mermas__formulario select:focus,
+.mermas__formulario textarea:focus {
+  border-color: #008d40;
+  box-shadow: 0 0 0 3px #008d401a;
+}
+
+/* Stock actual */
+
+.mermas .mermas__stock > div {
+  background: #eaf5ec;
+  border: 1px solid #d4e5d6;
+  border-left: 5px solid #008d40;
+  padding: 16px;
+}
+
+.mermas .mermas__stock > div:last-child {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+.mermas .mermas__stock span {
+  color: #315b43;
+  font-size: 14px;
+}
+
+.mermas .mermas__stock strong {
+  color: #064b28;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.mermas .mermas__stock .stock--invalido {
+  color: #b91c1c;
+}
+
+/* Botón registrar */
+
+.mermas .mermas__formulario .boton--primario {
+  background: linear-gradient(135deg, #008d40, #00552e);
+  color: #ffffff;
+  padding: 14px 26px;
+  border-radius: 10px;
+  justify-self: end;
+}
+
+.mermas .mermas__formulario .boton--primario:hover:not(:disabled) {
+  background: #004629;
+}
+
+/* Resumen de movimientos */
+
+.mermas .mermas__resumen {
+  padding: 24px;
+  min-width: 0;
+}
+
+.mermas .mermas__resumen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.mermas .mermas__resumen-grid > div {
+  background: #eaf5ec;
+  border-left: 6px solid #008d40;
+  padding: 24px 20px;
+  border-radius: 14px;
+}
+
+.mermas .mermas__resumen-grid > div:nth-child(2) {
+  background: #fff1df;
+  border-left-color: #ff9500;
+}
+
+.mermas .mermas__resumen-grid strong {
+  color: #064b28;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.mermas .mermas__resumen-grid .resumen--merma {
+  color: #c2410c;
+}
+
+.mermas .mermas__resumen p {
+  color: #52665a;
+}
+
+/* Historial */
+
+.mermas .mermas__historial {
+  padding: 24px;
+}
+
+.mermas .mermas__tabla th {
+  background: #eaf5ec;
+  color: #064b28;
+  padding: 14px;
+}
+
+.mermas .mermas__tabla td {
+  padding: 16px 14px;
+}
+
+.mermas .mermas__tabla tbody tr:nth-child(even) {
+  background: #f7faf7;
+}
+
+.mermas .mermas__vacio {
+  background: #f5f9f5;
+  color: #617367;
+  border-color: #d4dfd4;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 1000px) {
+  .mermas .mermas__diseno {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mermas .mermas__formulario,
+  .mermas .mermas__stock {
+    grid-template-columns: 1fr;
+  }
+}
