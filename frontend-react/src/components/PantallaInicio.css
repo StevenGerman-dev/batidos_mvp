@@ -1,90 +1,230 @@
-.pantalla-inicio {
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* Inicio de Batidos Carlitos. No cambia las reglas de los demás módulos. */
+#root:has(.carlitos) { width:100%; max-width:none; border:0; background:#faf7f2; }
+#root:has(.carlitos) .app { width:100%; min-width:0; padding:12px clamp(12px,1.5vw,28px) 30px; box-sizing:border-box; }
+#root:has(.carlitos) .app-header { background:#faf7f2; color:#083c24; padding:13px clamp(16px,3vw,50px); border-bottom:1px solid #ece7df; }
+#root:has(.carlitos) .app-header button { color:#e75500; background:transparent; border-color:transparent; font-weight:650; }
+#root:has(.carlitos) .app-nav { justify-content:flex-start; gap:clamp(8px,1.5vw,26px); background:#faf7f2; padding:10px clamp(12px,2vw,30px); border-bottom:1px solid #ece7df; }
+#root:has(.carlitos) .app-nav button { background:transparent; color:#10271b; font-size:clamp(15px,1.2vw,20px); font-weight:700; border:0; padding:10px clamp(14px,2vw,32px); border-radius:999px; }
+#root:has(.carlitos) .app-nav button:hover { background:#e3efe3; }
+#root:has(.carlitos) .app-nav .app-nav__activo { color:white; background:linear-gradient(120deg,#007537,#005529); }
+
+#root .carlitos { --texto:#102e1c; width:100%; max-width:none; margin:0 auto; padding:0; display:flex; flex-direction:column; gap:18px; box-sizing:border-box; color:var(--texto); text-align:left; font-family:"Segoe UI",system-ui,sans-serif; }
+.carlitos *, .carlitos *::before, .carlitos *::after { box-sizing:border-box; }
+#root .carlitos .carlitos-hero { display:grid; grid-template-columns:minmax(0,44fr) minmax(0,56fr); align-items:center; justify-content:initial; min-height:0; gap:0; padding:12px clamp(20px,4.5vw,76px); overflow:hidden; position:relative; border-radius:18px; color:#fff; background:radial-gradient(ellipse at 0% 0%,#00924c 0%,transparent 40%),linear-gradient(118deg,#00572e,#004420 60%,#00532a); box-shadow:none; }
+.carlitos-hero::before,.carlitos-hero::after { content:""; position:absolute; pointer-events:none; width:78%; height:180%; left:24%; top:66%; border-radius:50%; background:#0a9d5544; transform:rotate(-17deg); }
+.carlitos-hero::after { top:83%; left:31%; background:#003e245f; }
+#root .carlitos .carlitos-marca { position:relative; z-index:2; text-align:left; }
+#root .carlitos .carlitos-marca h1 { color:#fff; font-size:clamp(28px,4.4vw,76px); line-height:1.04; letter-spacing:-.035em; margin:0; font-weight:850; text-shadow:0 3px 4px #00241466; }
+#root .carlitos .carlitos-eslogan { color:#ffd400; font:italic 800 clamp(25px,4.5vw,75px)/1 Georgia,serif; margin:4px 0 10px; text-shadow:0 2px 2px #00241444; }
+#root .carlitos .carlitos-bienvenida { color:#fff; margin:0; font-size:clamp(14px,1.9vw,29px); }
+#root .carlitos .carlitos-escena { position:relative; z-index:1; isolation:isolate; width:100%; max-width:none; height:clamp(230px,18vw,330px); margin:0; }
+.carlitos-sprite { position:absolute; background-image:url('../assets/carlitos-frutas.png'); background-size:200% 200%; background-repeat:no-repeat; aspect-ratio:1; filter:drop-shadow(0 8px 5px #001a1290); animation:carlitos-flotar 4.6s ease-in-out infinite; }
+#root .carlitos .carlitos-vaso,#root .carlitos .carlitos-vaso-rosa { top:50%; width:min(36%,clamp(210px,18vw,330px)); z-index:3; animation:carlitos-vaso 4.6s ease-in-out infinite; }
+#root .carlitos .carlitos-vaso { left:43%; background-position:0 0; }
+#root .carlitos .carlitos-vaso-rosa { left:62%; background-image:url('../assets/carlitos-frutas-extra.png'); background-position:0 0; animation-delay:-2s; }
+#root .carlitos .carlitos-fresa { width:12%; left:10%; top:14%; background-position:100% 0; animation-delay:-.8s; }
+#root .carlitos .carlitos-mango { width:17%; left:0; bottom:12%; background-position:0 100%; animation-delay:-1.5s; }
+#root .carlitos .carlitos-banano { width:18%; left:17%; right:auto; bottom:0; background-position:100% 100%; animation-delay:-2.3s; }
+#root .carlitos .carlitos-pina,#root .carlitos .carlitos-durazno,#root .carlitos .carlitos-coco,#root .carlitos .carlitos-oreo { background-image:url('../assets/carlitos-ingredientes.png'); }
+#root .carlitos .carlitos-pina { width:14%; left:23%; top:1%; background-position:0 0; animation-delay:-.4s; }
+#root .carlitos .carlitos-durazno { width:16%; right:10%; left:auto; top:1%; bottom:auto; background-position:100% 0; animation-delay:-1.4s; }
+#root .carlitos .carlitos-coco { width:17%; right:0; top:35%; background-position:0 100%; animation-delay:-2.7s; }
+#root .carlitos .carlitos-oreo { width:16%; right:16%; bottom:0; background-position:100% 100%; animation-delay:-1.1s; }
+#root .carlitos .carlitos-fresa-2 { width:10%; right:3%; bottom:0; background-position:100% 0; animation-delay:-3.1s; }
+#root .carlitos .carlitos-sombra { position:absolute; left:52%; bottom:4%; width:41%; height:15px; transform:translateX(-50%); background:#001b18a0; border-radius:50%; filter:blur(7px); }
+.carlitos-destello { position:absolute; width:8%; height:16%; border-top:3px solid #ffdc00; border-radius:50%; transform:rotate(-35deg); opacity:.95; }
+.carlitos-destello::after { content:""; position:absolute; inset:6px -5px -3px 12px; border-top:2px solid #ffdc00; border-radius:50%; }
+.carlitos-destello.d1 { left:6%; top:6%; }
+.carlitos-destello.d2 { left:0; bottom:5%; transform:rotate(180deg); }
+.carlitos-destello.d3 { right:25%; top:15%; }
+.carlitos-destello.d4 { right:0; bottom:9%; transform:rotate(150deg); }
+@keyframes carlitos-vaso { 0%,100% { transform:translate(-50%,-50%) translateY(3px) rotate(-2deg); } 50% { transform:translate(-50%,-50%) translateY(-6px) rotate(2deg); } }
+@keyframes carlitos-flotar { 0%,100% { transform:translateY(2px) rotate(-4deg); } 50% { transform:translateY(-6px) rotate(4deg); } }
+
+#root .carlitos .carlitos-controles { display:flex; justify-content:flex-start; align-items:center; flex-wrap:wrap; gap:12px 24px; }
+#root .carlitos h2 { color:#102d1a; font-size:clamp(19px,2vw,30px); line-height:1.2; font-weight:800; margin:0; letter-spacing:-.025em; }
+.carlitos-periodos { display:flex; gap:8px; flex-wrap:wrap; }
+#root .carlitos .carlitos-periodos button { cursor:pointer; padding:8px clamp(14px,1.5vw,26px); border:1px solid #ded7ce; border-radius:11px; color:#112f20; background:#fffaf5; font:inherit; font-size:clamp(13px,1.1vw,17px); font-weight:650; box-shadow:0 2px 3px #30200008; }
+#root .carlitos .carlitos-periodos button[aria-pressed="true"] { background:linear-gradient(120deg,#007b39,#005728); color:white; border-color:#006c32; }
+.carlitos-periodos button:focus-visible { outline:3px solid #49bd7e; outline-offset:2px; }
+#root .carlitos .carlitos-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.4vw,22px); }
+#root .carlitos .carlitos-kpi { background:linear-gradient(115deg,#f4faf3,#e8f3e8); border:1px solid #d4e5d6; border-left:6px solid #1cc63e; border-radius:16px; min-width:0; display:flex; align-items:center; gap:clamp(10px,1.5vw,23px); padding:clamp(12px,1.2vw,22px); box-shadow:0 3px 5px #533e1810; transition:transform .2s,box-shadow .2s; }
+.carlitos-kpi:hover { transform:translateY(-2px); box-shadow:0 8px 16px #234c3019; }
+#root .carlitos .carlitos-kpi.naranja { background:linear-gradient(115deg,#fff9f0,#fff0e0); border-color:#f2dcc3; border-left-color:#ff9500; }
+#root .carlitos .carlitos-kpi.rojo { background:#fff1f2; border-left-color:#be123c; }
+#root .carlitos .carlitos-kpi-icono { display:grid; place-items:center; flex:none; width:clamp(44px,4.5vw,72px); aspect-ratio:1; height:auto; border-radius:13px; background:linear-gradient(135deg,#00a932,#006b2c); color:white; }
+.carlitos-kpi-icono svg { width:55%; height:55%; }
+#root .carlitos .carlitos-kpi.naranja .carlitos-kpi-icono { background:linear-gradient(135deg,#ffa000,#f47600); }
+#root .carlitos .carlitos-kpi.rojo .carlitos-kpi-icono { background:#be123c; }
+.carlitos-kpi > div { min-width:0; display:flex; flex-direction:column; gap:4px; }
+#root .carlitos .carlitos-kpi > div > span { color:#131916; font-size:clamp(13px,1.3vw,21px); line-height:1.15; font-weight:750; }
+#root .carlitos .carlitos-kpi strong { font-size:clamp(23px,2.7vw,43px); color:#064a25; font-weight:850; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; line-height:1.1; }
+#root .carlitos .carlitos-kpi.rojo strong { color:#be123c; }
+.carlitos-kpi small { color:#52665a; font-size:11px; }
+#root .carlitos .carlitos-graficos { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px; align-items:stretch; }
+#root .carlitos .carlitos-panel { min-width:0; background:#fff; border:1px solid #dfdfdc; border-radius:16px; padding:clamp(15px,1.6vw,25px); box-shadow:0 3px 10px #203e2106; }
+.carlitos-panel > p { margin:5px 0 15px; color:#596a60; font-size:13px; }
+.carlitos-costos { display:grid; grid-template-columns:minmax(0,1fr) minmax(130px,.42fr); align-items:center; gap:20px; }
+#root .carlitos .carlitos-barras { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); height:230px; gap:12px; padding:22px 7px 0; }
+.carlitos-columna { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:8px; min-width:0; }
+.carlitos-barra-area { width:100%; flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid #d7ddd7; background:repeating-linear-gradient(to top,#e6e8e6 0 1px,transparent 1px 25%); }
+#root .carlitos .carlitos-barra { width:min(74px,68%); max-height:100%; position:relative; background:linear-gradient(#ffac00,#ff8000); border-radius:5px 5px 0 0; transition:height .4s ease; }
+.carlitos-barra span { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-weight:750; font-size:clamp(11px,1vw,15px); color:#182b1e; white-space:nowrap; }
+.carlitos-columna small { font-size:12px; color:#34463a; text-align:center; min-height:34px; }
+.carlitos-total-costos { border:1px solid #ffdfad; background:#fff7ea; padding:18px 13px; border-radius:15px; display:flex; flex-direction:column; gap:8px; }
+.carlitos-total-costos svg { color:#fa8500; }
+.carlitos-total-costos span { font-weight:700; font-size:15px; color:#183522; }
+.carlitos-total-costos strong { color:#ec7500; font-size:clamp(21px,2.4vw,38px); font-weight:850; overflow-wrap:anywhere; }
+#root .carlitos .carlitos-donut-fila { display:flex; gap:clamp(12px,2vw,30px); align-items:center; flex-wrap:wrap; justify-content:center; padding:0; min-height:230px; }
+#root .carlitos .carlitos-donut { width:min(clamp(180px,18vw,290px),100%); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; flex:none; }
+.carlitos-donut > div { background:#fff; width:55%; height:55%; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:9px; }
+.carlitos-donut strong { color:#13291a; font-size:clamp(16px,2vw,30px); overflow-wrap:anywhere; text-align:center; }
+.carlitos-donut small { color:#3f5146; }
+.carlitos-leyenda { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:18px; }
+.carlitos-leyenda li { display:flex; gap:10px; align-items:flex-start; font-size:clamp(13px,1.15vw,18px); color:#101e15; font-weight:650; }
+#root .carlitos .carlitos-leyenda i { display:block; flex:none; width:22px; height:22px; border-radius:5px; background:#00952f; }
+#root .carlitos .carlitos-leyenda i.naranja { background:#ff9900; }
+.carlitos-leyenda strong { display:block; margin-top:4px; font-weight:500; }
+.carlitos-estado,.carlitos-error { font-size:13px; margin:0; }
+.carlitos-error { color:#a52828; }
+@media(max-width:1050px) {
+  #root .carlitos .carlitos-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #root .carlitos .carlitos-graficos { grid-template-columns:1fr; }
+}
+@media(max-width:900px) {
+  #root .carlitos .carlitos-hero { grid-template-columns:1fr; gap:8px; padding:18px 20px; }
+  #root .carlitos .carlitos-marca { text-align:center; }
+  #root .carlitos .carlitos-escena { max-width:650px; height:clamp(160px,38vw,270px); margin:0 auto; }
+  #root .carlitos .carlitos-vaso,#root .carlitos .carlitos-vaso-rosa { width:min(36%,270px); }
+}
+@media(max-width:540px) {
+  #root .carlitos .carlitos-kpis { grid-template-columns:1fr; }
+  .carlitos-costos { grid-template-columns:1fr; gap:8px; }
+  #root .carlitos .carlitos-barras { height:185px; }
+  #root .carlitos .carlitos-escena { height:clamp(135px,42vw,200px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .carlitos .carlitos-sprite { animation:none; }
+  #root .carlitos .carlitos-vaso,#root .carlitos .carlitos-vaso-rosa { transform:translate(-50%,-50%); }
+  .carlitos-kpi,.carlitos-barra { transition:none; }
 }
 
-.pantalla-inicio__encabezado {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #fff;
-  border-radius: 16px;
-  padding: 24px 20px;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+/* Ajuste de vasos y frutas */
+@media (min-width: 901px) {
+
+  #root .carlitos .carlitos-hero {
+    grid-template-columns: 35% 65%;
+    padding: 20px 45px;
+  }
+
+  #root .carlitos .carlitos-vaso {
+    left: 44%;
+  }
+
+  #root .carlitos .carlitos-vaso-rosa {
+    left: 56%;
+  }
+
+  #root .carlitos .carlitos-mango {
+    left: 2%;
+    bottom: 8%;
+    width: min(15%, 160px);
+  }
+
+  #root .carlitos .carlitos-fresa {
+    left: 13%;
+    top: 5%;
+    width: min(10%, 110px);
+  }
+
+  #root .carlitos .carlitos-pina {
+    left: 25%;
+    top: 0;
+    width: min(12%, 145px);
+  }
+
+  #root .carlitos .carlitos-banano {
+    left: 19%;
+    bottom: 3%;
+    width: min(16%, 175px);
+  }
+
+  #root .carlitos .carlitos-durazno {
+    right: 17%;
+    top: 0;
+    width: min(13%, 150px);
+  }
+
+  #root .carlitos .carlitos-coco {
+    right: 2%;
+    top: 30%;
+    width: min(14%, 155px);
+  }
+
+  #root .carlitos .carlitos-oreo {
+    right: 20%;
+    bottom: 3%;
+    width: min(13%, 145px);
+  }
+
+  #root .carlitos .carlitos-fresa-2 {
+    right: 12%;
+    bottom: 0;
+    width: min(8%, 85px);
+  }
 }
 
-.pantalla-inicio__mini {
-  font-size: 13px;
-  opacity: 0.85;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0;
+/* Márgenes del dashboard */
+#root:has(.carlitos) .app {
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.pantalla-inicio__encabezado h1 {
-  font-size: 28px;
-  margin: 4px 0;
-}
+/* Ajustes para pantallas grandes */
+@media (min-width: 901px) {
 
-.pantalla-inicio__sub {
-  font-size: 14px;
-  opacity: 0.9;
-  margin: 0;
-}
+  /* Nombre del negocio */
+  #root .carlitos .carlitos-marca h1 {
+    font-size: clamp(38px, 5vw, 90px);
+    font-weight: 850;
+  }
 
-.pantalla-inicio__menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
+  /* Eslogan ¡Belleza! */
+  #root .carlitos .carlitos-eslogan {
+    font-size: clamp(32px, 4.8vw, 85px);
+    color: #ffd400;
+  }
 
-.pantalla-inicio__boton {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 20px 12px;
-  min-height: 150px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-  font: inherit;
-  color: inherit;
-}
+  /* Frutas más grandes */
+  #root .carlitos .carlitos-mango {
+    width: min(17%, 190px);
+  }
 
-.pantalla-inicio__boton:hover {
-  border-color: #2563eb;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
-}
+  #root .carlitos .carlitos-fresa {
+    width: min(12%, 130px);
+  }
 
-.pantalla-inicio__boton:active {
-  transform: scale(0.97);
-}
+  #root .carlitos .carlitos-pina {
+    width: min(14%, 170px);
+  }
 
-.pantalla-inicio__icono {
-  font-size: 40px;
-}
+  #root .carlitos .carlitos-banano {
+    width: min(18%, 205px);
+  }
 
-.pantalla-inicio__titulo {
-  font-size: 16px;
-  font-weight: 700;
-}
+  #root .carlitos .carlitos-durazno {
+    width: min(15%, 180px);
+  }
 
-.pantalla-inicio__detalle {
-  font-size: 12px;
-  color: #64748b;
-  text-align: center;
-}
+  #root .carlitos .carlitos-coco {
+    width: min(16%, 180px);
+  }
 
-.pantalla-inicio__pie {
-  text-align: center;
-  font-size: 12px;
-  color: #94a3b8;
-  margin-top: 8px;
+  #root .carlitos .carlitos-oreo {
+    width: min(15%, 175px);
+  }
+
+  #root .carlitos .carlitos-fresa-2 {
+    width: min(10%, 110px);
+  }
 }

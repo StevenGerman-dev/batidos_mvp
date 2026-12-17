@@ -49,13 +49,21 @@ function App() {
   return (
     <div>
       <header className="app-header">
-        <span>
-          Bienvenido, <strong>{usuario.nombre}</strong> ({usuario.rol})
-        </span>
-        <button type="button" onClick={cerrarSesion}>
-          Cerrar sesión
-        </button>
-      </header>
+        <div className="app-marca">
+          <span className="app-logo" aria-hidden="true" />
+          <strong>Batidos Carlitos</strong>
+        </div>
+
+        <div className="app-cuenta">
+          <span className="app-usuario" title={usuario.rol}>
+            {usuario.nombre}
+          </span>
+
+          <button type="button" onClick={cerrarSesion}>
+            Cerrar sesión
+          </button>
+        </div>
+    </header>
 
       <nav className="app-nav" aria-label="Módulos del sistema">
         {MODULOS.map((modulo) => (
